@@ -1,0 +1,2 @@
+# Dependencies managed by pyproject.toml
+# Run: uv sync

@@ -1,0 +1,57 @@
+# SenseiSpeech Progress Notes
+
+## Current Status
+- **Features Passing**: 37/37 (100%)
+- **Features In Progress**: 0
+- **ALL FEATURES COMPLETE!** ✓
+
+---
+
+## Session: 2026-01-20 (Feature #6)
+
+### Feature #6: Accent Priming - Learning from Logs
+**Status: COMPLETED ✓**
+
+#### Implementation Summary
+Implemented the "Accent Priming - Learning from Logs" feature that automatically extracts frequently used vocabulary from the user's transcription history and uses it to improve future transcription accuracy.
+
+#### Changes Made
+
+1. **archive.py** - Added two new methods to `InteractionLogger`:
+   - `extract_vocabulary(max_words=100, min_frequency=2)`: Analyzes all interaction logs and extracts frequently used words, excluding common stop words. Returns a list of words sorted by frequency.
+   - `get_learned_prompt(max_words=50)`: Returns a comma-separated string of learned vocabulary suitable for Whisper's `initial_prompt` parameter.
+
+2. **main.py** - Added `_get_accent_prompt()` method:
+   - Combines the user dictionary (Feature #5) with the learned vocabulary (Feature #6)
+   - Updated the transcription process to use this combined prompt
+   - Added logging to show when accent prompt is being used
+
+#### How It Works
+1. When the user speaks, the app saves the transcription to JSON logs
+2. On each transcription, the app analyzes historical logs to find frequently used words
+3. These words (filtered to exclude stop words, min 2 occurrences) are passed to Whisper as `initial_prompt`
+4. Whisper uses this context to better recognize the user's specific vocabulary and accent patterns
+
+---
+
+## Project Overview
+SenseiSpeech is a voice-to-text application with:
+- Local Whisper.cpp transcription
+- JOATMOB-branded floating button with state animations
+- System tray integration
+- Interaction archiving
+- Autostart support
+- Settings persistence
+
+## Key Files
+- senseispeech/main.py - Main application entry point
+- senseispeech/ui.py - UI components (SystemTray, SettingsDialog, etc.)
+- senseispeech/components/joatmob_button.py - Floating button with visual states
+- senseispeech/voice.py - Voice recording
+- senseispeech/transcribe.py - Whisper transcription
+- senseispeech/archive.py - Interaction logging
+
+## Next Steps
+- All features complete!
+- Final regression testing
+- Build executable with PyInstaller

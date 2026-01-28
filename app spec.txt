@@ -1,0 +1,145 @@
+<project_specification>
+  <project_name>SenseiSpeech</project_name>
+
+  <overview>
+    SenseiSpeech is a premium, 100% local voice-to-text application that bridges the gap between digital transcription and physical sensory feedback. 
+    It features "Punctuated Vibration Sync" to provide tactile haptics tied to voice intensity and "Interaction Archiving" to create a permanent local source of truth for future agentic workflows.
+    Built for privacy-first power users, it incurs $0 operational costs by running all intelligence (Whisper.cpp) on-device.
+  </overview>
+
+  <sources_and_provenance>
+    - **Transcription Engine**: 100% local `Whisper.cpp` (No external APIs).
+    - **Intelligence Grounding**: User interaction archives (`/logs`) serve as the primary source of truth for accent adaptation.
+    - **Code Provenance**: Source-available, transparent Python implementation.
+    - **Zero Telemetry**: Absolute privacy; no usage data egress to external servers.
+  </sources_and_provenance>
+
+  <design_language>
+    <palette>
+      <terracotta>#9A7066 (Primary Action / Red-Brown)</terracotta>
+      <charcoal>#3D3B38 (Primary Text / Neutral)</charcoal>
+      <oxide_brown>#6D4C41 (Strong Base / Earth)</oxide_brown>
+      <burnt_umber>#4E342E (Deep Shadow / Contrast)</burnt_umber>
+      <clay_sienna>#B8847A (Accent Glow / Active)</clay_sienna>
+      <raw_ochre>#B08968 (Highlights / Focus)</raw_ochre>
+      <warm_linen>#F4F3EE (Light Background / Paper)</warm_linen>
+      <soft_stone>#A39E93 (Secondary Text / Stone)</soft_stone>
+      <deep_charcoal>#2D2926 (Deep Background / Dark Mode)</deep_charcoal>
+      <sandstone>#D6BD98 (Borders / Tactile)</sandstone>
+    </palette>
+    <aesthetic>
+      - "Human Bridge" philosophy: Grounded, tactile, and professional.
+      - Earth-toned gradients (Deep Charcoal to Burnt Umber).
+      - Visual haptics using Clay Sienna pulses.
+      - High-contrast typography (Charcoal on Warm Linen).
+    </aesthetic>
+  </design_language>
+
+  <technology_stack>
+    <core_engine>
+      <runtime>Python 3.10+</runtime>
+      <transcription>Whisper.cpp (via pywhispercpp)</transcription>
+      <gui_framework>PyQt6</gui_framework>
+      <audio_processing>Numpy, PyAudio</audio_processing>
+    </core_engine>
+    <intelligence>
+      <accent_adaptation>Whisper initial_prompt priming</accent_adaptation>
+      <haptics>Real-time amplitude-to-PWM mapping for visual/vibration sync</haptics>
+      <archiving>Local Markdown/JSON interaction logs</archiving>
+    </intelligence>
+    <distribution>
+      <packaging>PyInstaller (.exe bundle)</packaging>
+      <autostart>Windows Registry/Startup Integration</autostart>
+    </distribution>
+  </technology_stack>
+
+  <core_features>
+    <voice_to_text>
+      - High-accuracy local transcription using Whisper models (Tiny to Large).
+      - Global hotkey (Ctrl+Shift+Space) for instant record/stop.
+      - Automatic text cleanup (filler words, grammar optimization).
+      - Keyboard emulation to type into ANY active application window.
+    </voice_to_text>
+
+    <sensory_feedback_vibration_sync>
+      - Floating JOATMOB-branded button with distinct visual states (Idle, Recording, Transcribing).
+      - **Punctuated Vibration Sync**: Visual glow rings and haptic intensity pulsate in real-time sync with user's voice amplitude.
+      - Smooth CSS/PyQt animations for state transitions.
+    </sensory_feedback_vibration_sync>
+
+    <intelligence_archiving>
+      - **Accent Priming**: Customizable user dictionary passed to Whisper's initial_prompt to minimize typos and adapt to regional accents.
+      - **Interaction Archiving**: Every STT/TTS interaction is logged to a local "Source of Truth" folder.
+      - Logs include: raw transcript, cleaned text, timestamp, app focus, and confidence score.
+      - Architecture is "Agent-Ready," serving as long-term memory for tools like Anthropic Cowork.
+    </intelligence_archiving>
+
+    <system_integration>
+      - Settings panel for model selection, hotkey binding, and autostart toggle.
+      - System tray icon for background operation.
+      - Toast notifications for transcription status and errors.
+    </system_integration>
+  </core_features>
+
+  <implementation_steps>
+    <step number="1">
+      <title>Core Engine & Transcription</title>
+      <tasks>
+        - Implement `VoiceRecorder` with real-time audio level monitoring.
+        - Set up `Transcriber` with `pywhispercpp` and model management.
+        - Implement `TextTyper` for keyboard emulation.
+      </tasks>
+    </step>
+
+    <step number="2">
+      <title>Sensory UI (The "Richness")</title>
+      <tasks>
+        - Build `JoatmobFloatingButton` with custom `paintEvent`.
+        - Link voice amplitude to button "glow" and "ring" expansion.
+        - Implement state-based animations (Glow for recording, Spin for processing).
+      </tasks>
+    </step>
+
+    <step number="3">
+      <title>Sovereign Archiving & Memory</title>
+      <tasks>
+        - Implement `InteractionLogger` for local JSON/MD persistence.
+        - Add `initial_prompt` support for accent adaptation.
+        - Create automated cleanup logic in `TextCleaner`.
+      </tasks>
+    </step>
+
+    <step number="4">
+      <title>Packaging & Distribution</title>
+      <tasks>
+        - Create `package.py` for PyInstaller bundling.
+        - Implement `autostart.py` for Windows startup integration.
+        - Build finalized `SettingsDialog`.
+      </tasks>
+    </step>
+  </implementation_steps>
+
+  <success_criteria>
+    <performance>
+      - Transcription latency < 500ms for short segments.
+      - 0% data egress (100% Local).
+      - Correct keyboard typing into Slack, Word, and Browser.
+    </performance>
+    <experience>
+      - Button rings must "feel" alive and synced to voice.
+      - Interactions must be instantly searchable in the local archive.
+      - Application must start automatically on boot if enabled.
+    </experience>
+  </success_criteria>
+
+  <definition_of_done>
+    <completion_criteria>
+      - All core components (`VoiceRecorder`, `Transcriber`, `InteractionLogger`) successfully integrated and tested.
+      - 100% passing rate on transcription of the "Accent Adaptation" test suite.
+      - Haptic feedback visually verified to sync with real-time waveform amplitude (PWM-style).
+      - Interaction logs are structured (JSON) and human-readable (Markdown) for agentic grounding.
+      - Executable builds successfully and runs on a fresh Windows 10/11 environment.
+      - Autostart verified to persist across system reboots.
+    </completion_criteria>
+  </definition_of_done>
+</project_specification>

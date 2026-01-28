@@ -1,0 +1,7 @@
+{
+    "model_size": "base.en",
+    "hotkey": "ctrl+shift+space",
+    "tts_enabled": false,
+    "model": "base.en",
+    "tts_voice": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-GB_HAZEL_11.0"
+}

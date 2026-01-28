@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv add:*)",
+      "Bash(uv run python:*)",
+      "Bash(C:/Dev/SenseiSpeech/dist/SenseiSpeech.exe)",
+      "Bash(taskkill:*)",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(tasklist:*)"
+    ]
+  }
+}

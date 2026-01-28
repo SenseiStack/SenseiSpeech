@@ -1,0 +1,23 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- JOATMOB Icon - For favicon/app icon -->
+  
+  <!-- Upper-left petal -->
+  <path 
+    d="M 50 50 C 50 40, 42 28, 30 28 C 18 28, 14 42, 18 52 C 22 62, 36 64, 50 50"
+    fill="#9A7066"
+    stroke="#3D3B38"
+    stroke-width="2.5"
+  />
+  
+  <!-- Lower-right petal -->
+  <path 
+    d="M 50 50 C 50 60, 58 72, 70 72 C 82 72, 86 58, 82 48 C 78 38, 64 36, 50 50"
+    fill="#9A7066"
+    stroke="#3D3B38"
+    stroke-width="2.5"
+  />
+  
+  <!-- Nodes -->
+  <circle cx="16" cy="84" r="5" fill="#9A7066" stroke="#3D3B38" stroke-width="2"/>
+  <circle cx="84" cy="16" r="5" fill="#9A7066" stroke="#3D3B38" stroke-width="2"/>
+</svg>
